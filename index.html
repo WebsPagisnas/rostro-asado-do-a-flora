@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌮 Rostro Asado de Doña Flora · Carnaval de Oruro 2026</title>
+    <!-- Fuente Dancing Script (manuscrita festiva) y Font Awesome (iconos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #f9e0b0 0%, #f6c89f 100%);
+            color: #2d1b0e;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ===== ELEMENTOS DECORATIVOS DE CARNAVAL (MÁSCARAS, SERPENTINAS) ===== */
+        .confeti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .confeti span {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffd966, #ff9900);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            opacity: 0.7;
+            animation: caerConfeti 6s linear infinite;
+        }
+
+        .confeti span:nth-child(1) { left: 10%; animation-delay: 0s; background: #ff4d6d; }
+        .confeti span:nth-child(2) { left: 30%; animation-delay: 2s; background: #ffb703; clip-path: circle(50% at 50% 50%); width: 15px; height: 15px; }
+        .confeti span:nth-child(3) { left: 50%; animation-delay: 1s; background: #8338ec; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+        .confeti span:nth-child(4) { left: 70%; animation-delay: 3s; background: #3a86ff; width: 25px; height: 25px; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+        .confeti span:nth-child(5) { left: 90%; animation-delay: 0.5s; background: #ff006e; }
+        .confeti span:nth-child(6) { left: 15%; animation-delay: 4s; background: #fb5607; width: 30px; height: 30px; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .confeti span:nth-child(7) { left: 85%; animation-delay: 2.5s; background: #ffbe0b; clip-path: circle(50% at 50% 50%); }
+        .confeti span:nth-child(8) { left: 45%; animation-delay: 0.2s; background: #9b5de5; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+        @keyframes caerConfeti {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+        }
+
+        /* ===== HEADER CON MÁSCARA TÍPICA ===== */
+        .header-carnaval {
+            background: rgba(215, 38, 56, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-bottom: 5px solid #f4d03f;
+            position: relative;
+            z-index: 20;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #FFE484;
+            text-shadow: 4px 4px 0 #a61c2e, 6px 6px 0 #2d1b0e;
+            letter-spacing: 2px;
+            animation: latido 1.5s infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); text-shadow: 6px 6px 0 #a61c2e, 8px 8px 0 #2d1b0e; }
+            100% { transform: scale(1); }
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            background: #f4d03f;
+            color: #2d1b0e;
+            font-weight: 700;
+            transition: 0.3s;
+            border: 2px solid #fff;
+        }
+
+        .menu a:hover {
+            background: #e6b422;
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 10px 10px rgba(0,0,0,0.3);
+        }
+
+        /* ===== HERO CON IMAGEN PRINCIPAL ===== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 5%;
+            gap: 3rem;
+            position: relative;
+            z-index: 15;
+            min-height: 80vh;
+        }
+
+        .hero-texto {
+            flex: 1 1 400px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 60px 20px 60px 20px;
+            border: 5px solid #FFB347;
+            box-shadow: 20px 20px 0 #7b3f00, 25px 25px 0 #f4d03f;
+            transform: rotate(1deg);
+            transition: 0.3s;
+        }
+
+        .hero-texto:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 25px 25px 0 #7b3f00, 30px 30px 0 #f4d03f;
+        }
+
+        .hero-texto h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #a61c2e;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0 #FFE484;
+        }
+
+        .hero-texto p {
+            font-size: 1.4rem;
+            margin: 1.5rem 0;
+            background: rgba(255,215,0,0.3);
+            padding: 1rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        .boton-fiesta {
+            background: #f4d03f;
+            border: none;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: #5e2a14;
+            cursor: pointer;
+            border: 4px solid white;
+            transition: 0.2s;
+            box-shadow: 0 10px 0 #b47c2e;
+        }
+
+        .boton-fiesta:active {
+            transform: translateY(10px);
+            box-shadow: 0 0 0 #b47c2e;
+        }
+
+        .hero-imagen {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+            filter: drop-shadow(0 20px 20px #00000060);
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero-imagen img {
+            max-width: 100%;
+            border-radius: 50% 20% 50% 20%;
+            border: 10px solid #f4d03f;
+            outline: 8px solid #a61c2e;
+        }
+
+        /* ===== SECCIÓN DE DESCRIPCIÓN ===== */
+        .descripcion {
+            background: #f5e9d8;
+            padding: 3rem 2rem;
+            margin: 2rem 5%;
+            border-radius: 80px 0 80px 0;
+            border-left: 20px solid #d43f31;
+            border-bottom: 20px solid #f4d03f;
+            box-shadow: inset 0 0 30px #ffb347;
+            position: relative;
+            z-index: 15;
+            transform: rotate(-1deg);
+        }
+
+        .descripcion h2 {
+            font-size: 3.5rem;
+            font-family: 'Dancing Script', cursive;
+            color: #d43f31;
+            text-align: center;
+        }
+
+        .descripcion-contenido {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .descripcion-contenido p {
+            font-size: 1.4rem;
+            max-width: 600px;
+            background: white;
+            padding: 2rem;
+            border-radius: 40px;
+            box-shadow: 10px 10px 0 #be6416;
+        }
+
+        .plato-decorado {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .plato-decorado img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 6px solid #f4d03f;
+            transition: 1s;
+        }
+
+        .plato-decorado img:hover {
+            transform: scale(1.2) rotate(10deg);
+            border-color: #d43f31;
+        }
+
+        /* ===== SECCIÓN DE VIDEO / CARNAVAL ===== */
+        .video-carnaval {
+            background: #d43f31;
+            padding: 3rem 2rem;
+            color: white;
+            text-align: center;
+            clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+            margin: 4rem 0;
+        }
+
+        .video-carnaval h3 {
+            font-size: 3rem;
+            font-family: 'Dancing Script', cursive;
+            color: #FFE484;
+        }
+
+        .contenedor-video {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-youtube {
+            width: 560px;
+            max-width: 100%;
+            height: 315px;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 8px solid #f4d03f;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+            transition: 0.4s;
+        }
+
+        .video-youtube:hover {
+            transform: scale(1.02);
+            border-color: white;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.6);
+        }
+
+        .video-youtube iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== SECCIÓN DE CONTACTOS ===== */
+        .contactos {
+            background: linear-gradient(135deg, #f4d03f, #f39c12);
+            padding: 3rem 2rem;
+            margin: 2rem 5%;
+            border-radius: 60px;
+            border: 8px solid #a61c2e;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 15;
+        }
+
+        .contactos h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #a61c2e;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 0 #FFE484;
+        }
+
+        .contactos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .contacto-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 40px;
+            text-align: center;
+            border: 5px solid #d43f31;
+            transition: 0.3s;
+        }
+
+        .contacto-card:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 15px 15px 0 #7b3f00;
+        }
+
+        .contacto-card i {
+            font-size: 3rem;
+            color: #25d366;
+            margin-bottom: 1rem;
+        }
+
+        .contacto-card h3 {
+            font-size: 1.8rem;
+            color: #a61c2e;
+            margin-bottom: 1rem;
+        }
+
+        .contacto-card p {
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        .contacto-card a {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .contacto-card a:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .direccion-destacada {
+            background: #a61c2e;
+            color: white;
+            padding: 2rem;
+            border-radius: 40px;
+            text-align: center;
+            border: 5px solid #f4d03f;
+            grid-column: 1 / -1;
+        }
+
+        .direccion-destacada i {
+            font-size: 3rem;
+            color: #f4d03f;
+            margin-bottom: 1rem;
+        }
+
+        .direccion-destacada h3 {
+            font-size: 2.2rem;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 1rem;
+        }
+
+        .direccion-destacada p {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* ===== GALERIA DE MOMENTOS ===== */
+        .galeria {
+            padding: 3rem 5%;
+            background: rgba(255, 228, 181, 0.6);
+            border-radius: 100px 100px 0 0;
+            border-top: 15px dotted #d43f31;
+        }
+
+        .galeria h2 {
+            font-size: 3rem;
+            text-align: center;
+            color: #a61c2e;
+        }
+
+        .grid-imagenes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card-img {
+            width: 250px;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 50px 20px 50px 20px;
+            border: 8px solid #f4d03f;
+            transition: 0.5s;
+            box-shadow: 15px 15px 0 #ab4e1c;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card-img:hover {
+            transform: scale(1.1) rotate(2deg);
+            border-color: #a61c2e;
+        }
+        .card-img:hover img {
+            transform: scale(1.2);
+        }
+
+        /* ===== PEDIDOS ===== */
+        .pedido {
+            background: #f4d03f;
+            margin: 3rem 5%;
+            padding: 2rem;
+            border-radius: 100px;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            border: 10px double #a61c2e;
+            color: #2d1b0e;
+            position: relative;
+            z-index: 20;
+            animation: vibrar 2s infinite;
+        }
+
+        @keyframes vibrar {
+            0% { transform: rotate(0deg); }
+            2% { transform: rotate(2deg); }
+            4% { transform: rotate(-2deg); }
+            6% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .pedido i {
+            color: #d43f31;
+            font-size: 3rem;
+        }
+
+        .whatsapp-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 15px 25px #075e54;
+            transition: 0.2s;
+            z-index: 100;
+            border: 5px solid #ffe484;
+        }
+
+        .whatsapp-flotante:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        footer {
+            background: #2d1b0e;
+            color: #f9e0b0;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            border-top: 10px solid #f4d03f;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .logo { font-size: 2rem; }
+            .hero-texto h1 { font-size: 3rem; }
+            .video-youtube {
+                height: 250px;
+            }
+            .contactos h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetis animados -->
+    <div class="confeti">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Header carnavalero -->
+    <header class="header-carnaval">
+        <div class="logo">🔥 Doña Flora 🔥</div>
+        <nav class="menu">
+            <a href="#"><i class="fas fa-mask"></i> Inicio</a>
+            <a href="#pedido"><i class="fas fa-taco"></i> Pedir ya</a>
+            <a href="#galeria"><i class="fas fa-images"></i> Fotos</a>
+            <a href="#contactos"><i class="fas fa-phone"></i> Contactos</a>
+        </nav>
+    </header>
+
+    <!-- Hero principal con imagen de rostro asado -->
+    <section class="hero">
+        <div class="hero-texto">
+            <h1>Rostro Asado <br> de Doña Flora</h1>
+            <p>✨ El sabor del carnaval orureño ✨ <br> ¡Directo a tu paladar!</p>
+            <button class="boton-fiesta" onclick="window.location.href='#contactos'"> 🎭 Contáctanos ahora 🎭 </button>
+        </div>
+        <div class="hero-imagen">
+            <img src="img/img1.png" alt="Rostro asado jugoso" style="max-width: 100%;">
+        </div>
+    </section>
+
+    <!-- Descripción con más imágenes -->
+    <section class="descripcion" id="descripcion">
+        <h2>🇧🇴 Tradición con sazón de carnaval 🇧🇴</h2>
+        <div class="descripcion-contenido">
+            <p> El <strong>Rostro Asado de Doña Flora</strong> es mucho más que comida: es fiesta, es diablada, es la pasión de Oruro. Cada bocado te hace bailar. Preparado con ingredientes secretos y ese toque único de las fiestas del carnaval. ¡Acompañado de llajuita y pan!</p>
+            <div class="plato-decorado">
+                <img src="img/img2.png" alt="carne asada">
+                <img src="img/img3.png" alt="maiz">
+                <img src="img/img4.png" alt="fiesta carnaval">
+            </div>
+        </div>
+    </section>
+
+    <!-- Bloque carnaval con VIDEO DE YOUTUBE EMBEBIDO -->
+    <section class="video-carnaval">
+        <h3><i class="fas fa-drum"></i> ¡Mira el video del Carnaval de Oruro! <i class="fas fa-drum"></i></h3>
+        <div class="contenedor-video">
+            <!-- PRIMER VIDEO - REPRODUCIÉNDOSE AUTOMÁTICAMENTE -->
+            <div class="video-youtube">
+                <iframe 
+                    src="https://www.youtube.com/embed/bd1TDypS_2M?autoplay=1&mute=1&loop=1&playlist=bd1TDypS_2M&controls=1&modestbranding=1" 
+                    title="YouTube video player - Carnaval de Oruro" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <!-- SEGUNDO VIDEO - CORREGIDO -->
+            <div class="video-youtube">
+                <iframe 
+                    src="https://www.youtube.com/embed/5Qa0Hxdufic?si=WlmoBv0QgWo-MVE5&controls=1&modestbranding=1" 
+                    title="YouTube video player - Carnaval de Oruro 2" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        <p style="margin-top: 20px; font-size: 1.2rem;">🎵 ¡Así se baila en Oruro! Y así sabe nuestro rostro asado 🎵</p>
+    </section>
+
+    <!-- Galería de imágenes -->
+    <section class="galeria" id="galeria">
+        <h2>💃 Instantes del carnaval & nuestro plato 🕺</h2>
+        <div class="grid-imagenes">
+            <div class="card-img"><img src="img/diablada.png" alt="mascara diablada"></div>
+            <div class="card-img"><img src="img/morenada.png" alt="bailarines morenada"></div>
+            <div class="card-img"><img src="img/caporales.png" alt="carne asada con ensalada"></div>
+            <div class="card-img"><img src="img/llamerada.png" alt="fiesta folclórica"></div>
+            <div class="card-img"><img src="img/tobas.png" alt="bandera de bolivia y plato"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTOS CON NÚMEROS CORREGIDOS -->
+    <section class="contactos" id="contactos">
+        <h2><i class="fas fa-phone-alt"></i> ¡Contáctanos para tus reservas! <i class="fas fa-phone-alt"></i></h2>
+        
+        <div class="contactos-grid">
+            <!-- Tarjeta de contacto 1 - NÚMERO CORREGIDO -->
+            <div class="contacto-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Pedidos y Consultas</h3>
+                <p>📱 +591 75708635</p>
+                <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank">Enviar WhatsApp</a>
+            </div>
+
+            <!-- Tarjeta de contacto 2 -->
+            <div class="contacto-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Reservaciones y Informaciones</h3>
+                <p>📱 +591 76133152</p>
+                <a href="https://wa.me/59161834276?text=¡Quiero%20reservar%20mi%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">Enviar WhatsApp</a>
+            </div>
+
+            <!-- Tarjeta de contacto 3 -->
+            <div class="contacto-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>Pedidos y Informaciones</h3>
+                <p>📱 +591 73312841</p>
+                <a href="https://wa.me/59173312841?text=¡Quiero%20información%20sobre%20el%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">Enviar WhatsApp</a>
+            </div>
+
+            <!-- Dirección destacada -->
+            <div class="direccion-destacada">
+                <i class="fas fa-map-pin"></i>
+                <h3>📍 Visítanos en nuestro local</h3>
+                <p>Calle 6 de Octubre y Cochabamba - En plena esquina</p>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">¡Te esperamos con el mejor sabor del carnaval!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Llamado a la acción / pedidos con números actualizados -->
+    <section class="pedido" id="pedido">
+        <i class="fas fa-taco"></i> 🥳 ¡Pide tu Rostro Asado para la entrada de carnaval! 🥳 <i class="fas fa-beer"></i><br>
+        <span style="font-size: 1.8rem;">👇👇👇👇👇👇👇</span> <br>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank" style="background:#075e54; color:white; padding:0.5rem 2rem; border-radius: 60px; text-decoration: none; display:inline-block;">📱 Pedir por WhatsApp</a>
+            <a href="#contactos" style="background:#a61c2e; color:white; padding:0.5rem 2rem; border-radius: 60px; text-decoration: none; display:inline-block;">📞 Ver todos los contactos</a>
+        </div>
+    </section>
+
+    <!-- Botón flotante de WhatsApp con número corregido -->
+    <a href="https://wa.me/59175708635?text=¡Quiero%20mi%20Rostro%20Asado%20de%20Doña%20Flora!" class="whatsapp-flotante" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>🇧🇴 Doña Flora · Tradición y Carnaval Oruro · Todos los derechos de saborear son tuyos © 2026 🇧🇴</p>
+        <p><i class="fas fa-map-pin"></i> Dirección: Calle 6 de Octubre y Cochabamba - En plena esquina, Oruro - Bolivia</p>
+        <p style="margin-top: 1rem;">
+            📞 Contactos: +591 75708635 | +591 76133152 | +591 73312841
+        </p>
+    </footer>
+
+    <script>
+        // Script para interacciones
+        document.querySelectorAll('.video-youtube').forEach(el => {
+            el.addEventListener('click', function() {
+                console.log('¡Que viva el carnaval de Oruro!');
+            });
+        });
+    </script>
+</body>
+</html>
