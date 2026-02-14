@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>🌮 Rostro Asado de Doña Flora · Carnaval de Oruro 2026</title>
     <!-- Fuente Dancing Script (manuscrita festiva) y Font Awesome (iconos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +23,10 @@
             overflow-x: hidden;
             min-height: 100vh;
             position: relative;
+            width: 100%;
         }
 
-        /* ===== ELEMENTOS DECORATIVOS DE CARNAVAL (MÁSCARAS, SERPENTINAS) ===== */
+        /* ===== ELEMENTOS DECORATIVOS DE CARNAVAL ===== */
         .confeti {
             position: fixed;
             top: 0;
@@ -39,8 +40,8 @@
 
         .confeti span {
             position: absolute;
-            width: 20px;
-            height: 20px;
+            width: clamp(15px, 3vw, 25px);
+            height: clamp(15px, 3vw, 25px);
             background: radial-gradient(circle, #ffd966, #ff9900);
             clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
             opacity: 0.7;
@@ -48,11 +49,11 @@
         }
 
         .confeti span:nth-child(1) { left: 10%; animation-delay: 0s; background: #ff4d6d; }
-        .confeti span:nth-child(2) { left: 30%; animation-delay: 2s; background: #ffb703; clip-path: circle(50% at 50% 50%); width: 15px; height: 15px; }
+        .confeti span:nth-child(2) { left: 30%; animation-delay: 2s; background: #ffb703; clip-path: circle(50% at 50% 50%); }
         .confeti span:nth-child(3) { left: 50%; animation-delay: 1s; background: #8338ec; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-        .confeti span:nth-child(4) { left: 70%; animation-delay: 3s; background: #3a86ff; width: 25px; height: 25px; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+        .confeti span:nth-child(4) { left: 70%; animation-delay: 3s; background: #3a86ff; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
         .confeti span:nth-child(5) { left: 90%; animation-delay: 0.5s; background: #ff006e; }
-        .confeti span:nth-child(6) { left: 15%; animation-delay: 4s; background: #fb5607; width: 30px; height: 30px; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+        .confeti span:nth-child(6) { left: 15%; animation-delay: 4s; background: #fb5607; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
         .confeti span:nth-child(7) { left: 85%; animation-delay: 2.5s; background: #ffbe0b; clip-path: circle(50% at 50% 50%); }
         .confeti span:nth-child(8) { left: 45%; animation-delay: 0.2s; background: #9b5de5; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
@@ -61,29 +62,32 @@
             100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
         }
 
-        /* ===== HEADER CON MÁSCARA TÍPICA ===== */
+        /* ===== HEADER ===== */
         .header-carnaval {
-            background: rgba(215, 38, 56, 0.9);
+            background: rgba(215, 38, 56, 0.95);
             backdrop-filter: blur(5px);
-            padding: 1rem 2rem;
+            padding: 0.8rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            gap: 0.5rem;
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
             border-bottom: 5px solid #f4d03f;
             position: relative;
             z-index: 20;
+            width: 100%;
         }
 
         .logo {
             font-family: 'Dancing Script', cursive;
-            font-size: 2.8rem;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
             font-weight: 700;
             color: #FFE484;
             text-shadow: 4px 4px 0 #a61c2e, 6px 6px 0 #2d1b0e;
             letter-spacing: 2px;
             animation: latido 1.5s infinite;
+            line-height: 1.2;
         }
 
         @keyframes latido {
@@ -94,21 +98,23 @@
 
         .menu {
             display: flex;
-            gap: 2rem;
-            font-weight: 500;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .menu a {
             color: white;
             text-decoration: none;
-            font-size: 1.2rem;
-            padding: 0.5rem 1rem;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            padding: 0.4rem 0.8rem;
             border-radius: 50px;
             background: #f4d03f;
             color: #2d1b0e;
             font-weight: 700;
             transition: 0.3s;
             border: 2px solid #fff;
+            white-space: nowrap;
         }
 
         .menu a:hover {
@@ -117,49 +123,51 @@
             box-shadow: 0 10px 10px rgba(0,0,0,0.3);
         }
 
-        /* ===== HERO CON IMAGEN PRINCIPAL ===== */
+        /* ===== HERO ===== */
         .hero {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: center;
-            padding: 2rem 5%;
-            gap: 3rem;
+            padding: 1.5rem 3%;
+            gap: 2rem;
             position: relative;
             z-index: 15;
-            min-height: 80vh;
+            min-height: auto;
+            width: 100%;
         }
 
         .hero-texto {
-            flex: 1 1 400px;
+            flex: 1 1 300px;
             background: rgba(255, 255, 255, 0.5);
             backdrop-filter: blur(12px);
-            padding: 2.5rem;
+            padding: 1.5rem;
             border-radius: 60px 20px 60px 20px;
             border: 5px solid #FFB347;
-            box-shadow: 20px 20px 0 #7b3f00, 25px 25px 0 #f4d03f;
+            box-shadow: 15px 15px 0 #7b3f00, 20px 20px 0 #f4d03f;
             transform: rotate(1deg);
             transition: 0.3s;
+            width: 100%;
         }
 
         .hero-texto:hover {
             transform: rotate(0deg) scale(1.02);
-            box-shadow: 25px 25px 0 #7b3f00, 30px 30px 0 #f4d03f;
+            box-shadow: 20px 20px 0 #7b3f00, 25px 25px 0 #f4d03f;
         }
 
         .hero-texto h1 {
             font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 8vw, 4rem);
             color: #a61c2e;
             line-height: 1.1;
             text-shadow: 3px 3px 0 #FFE484;
         }
 
         .hero-texto p {
-            font-size: 1.4rem;
-            margin: 1.5rem 0;
+            font-size: clamp(1rem, 3.5vw, 1.4rem);
+            margin: 1rem 0;
             background: rgba(255,215,0,0.3);
-            padding: 1rem;
+            padding: 0.8rem;
             border-radius: 30px;
             font-weight: 500;
         }
@@ -167,79 +175,81 @@
         .boton-fiesta {
             background: #f4d03f;
             border: none;
-            font-size: 1.8rem;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
             font-weight: bold;
-            padding: 1rem 2.5rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 60px;
             color: #5e2a14;
             cursor: pointer;
             border: 4px solid white;
             transition: 0.2s;
             box-shadow: 0 10px 0 #b47c2e;
-        }
-
-        .boton-fiesta:active {
-            transform: translateY(10px);
-            box-shadow: 0 0 0 #b47c2e;
+            width: 100%;
+            max-width: 300px;
         }
 
         .hero-imagen {
-            flex: 1 1 400px;
+            flex: 1 1 300px;
             display: flex;
             justify-content: center;
             filter: drop-shadow(0 20px 20px #00000060);
             animation: flotar 3s ease-in-out infinite;
+            width: 100%;
         }
 
         @keyframes flotar {
             0% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-15px); }
             100% { transform: translateY(0); }
         }
 
         .hero-imagen img {
             max-width: 100%;
+            height: auto;
             border-radius: 50% 20% 50% 20%;
-            border: 10px solid #f4d03f;
-            outline: 8px solid #a61c2e;
+            border: 8px solid #f4d03f;
+            outline: 6px solid #a61c2e;
         }
 
-        /* ===== SECCIÓN DE DESCRIPCIÓN ===== */
+        /* ===== DESCRIPCIÓN ===== */
         .descripcion {
             background: #f5e9d8;
-            padding: 3rem 2rem;
-            margin: 2rem 5%;
-            border-radius: 80px 0 80px 0;
-            border-left: 20px solid #d43f31;
-            border-bottom: 20px solid #f4d03f;
+            padding: 2rem 1rem;
+            margin: 1.5rem 3%;
+            border-radius: 60px 0 60px 0;
+            border-left: 15px solid #d43f31;
+            border-bottom: 15px solid #f4d03f;
             box-shadow: inset 0 0 30px #ffb347;
             position: relative;
             z-index: 15;
-            transform: rotate(-1deg);
+            transform: rotate(-0.5deg);
+            width: 94%;
         }
 
         .descripcion h2 {
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 7vw, 3.5rem);
             font-family: 'Dancing Script', cursive;
             color: #d43f31;
             text-align: center;
+            line-height: 1.2;
         }
 
         .descripcion-contenido {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             align-items: center;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .descripcion-contenido p {
-            font-size: 1.4rem;
+            font-size: clamp(1rem, 3vw, 1.4rem);
             max-width: 600px;
             background: white;
-            padding: 2rem;
+            padding: 1.5rem;
             border-radius: 40px;
-            box-shadow: 10px 10px 0 #be6416;
+            box-shadow: 8px 8px 0 #be6416;
+            width: 100%;
         }
 
         .plato-decorado {
@@ -247,61 +257,65 @@
             gap: 1rem;
             flex-wrap: wrap;
             justify-content: center;
+            width: 100%;
         }
 
         .plato-decorado img {
-            width: 150px;
-            height: 150px;
+            width: clamp(100px, 25vw, 150px);
+            height: clamp(100px, 25vw, 150px);
             object-fit: cover;
             border-radius: 30px;
             border: 6px solid #f4d03f;
-            transition: 1s;
+            transition: 0.5s;
         }
 
         .plato-decorado img:hover {
-            transform: scale(1.2) rotate(10deg);
+            transform: scale(1.1) rotate(8deg);
             border-color: #d43f31;
         }
 
-        /* ===== SECCIÓN DE VIDEO / CARNAVAL ===== */
+        /* ===== VIDEO ===== */
         .video-carnaval {
             background: #d43f31;
-            padding: 3rem 2rem;
+            padding: 2rem 1rem;
             color: white;
             text-align: center;
-            clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
-            margin: 4rem 0;
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            margin: 3rem 0;
+            width: 100%;
         }
 
         .video-carnaval h3 {
-            font-size: 3rem;
+            font-size: clamp(2rem, 6vw, 3rem);
             font-family: 'Dancing Script', cursive;
             color: #FFE484;
+            line-height: 1.2;
+            padding: 0 1rem;
         }
 
         .contenedor-video {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 2rem;
-            margin-top: 2rem;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding: 0 1rem;
         }
 
         .video-youtube {
-            width: 560px;
-            max-width: 100%;
-            height: 315px;
-            border-radius: 40px;
+            width: min(560px, 100%);
+            height: clamp(200px, 50vw, 315px);
+            border-radius: 30px;
             overflow: hidden;
-            border: 8px solid #f4d03f;
-            box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+            border: 6px solid #f4d03f;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.5);
             transition: 0.4s;
         }
 
         .video-youtube:hover {
             transform: scale(1.02);
             border-color: white;
-            box-shadow: 0 30px 40px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.6);
         }
 
         .video-youtube iframe {
@@ -310,63 +324,68 @@
             border: none;
         }
 
-        /* ===== SECCIÓN DE CONTACTOS ===== */
+        /* ===== CONTACTOS ===== */
         .contactos {
             background: linear-gradient(135deg, #f4d03f, #f39c12);
-            padding: 3rem 2rem;
-            margin: 2rem 5%;
-            border-radius: 60px;
-            border: 8px solid #a61c2e;
-            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+            padding: 2rem 1rem;
+            margin: 1.5rem 3%;
+            border-radius: 40px;
+            border: 6px solid #a61c2e;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
             position: relative;
             z-index: 15;
+            width: 94%;
         }
 
         .contactos h2 {
             font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 7vw, 3.5rem);
             color: #a61c2e;
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             text-shadow: 2px 2px 0 #FFE484;
+            line-height: 1.2;
         }
 
         .contactos-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 1.5rem;
             justify-content: center;
+            width: 100%;
         }
 
         .contacto-card {
             background: white;
-            padding: 2rem;
-            border-radius: 40px;
+            padding: 1.5rem 1rem;
+            border-radius: 30px;
             text-align: center;
-            border: 5px solid #d43f31;
+            border: 4px solid #d43f31;
             transition: 0.3s;
+            width: 100%;
         }
 
         .contacto-card:hover {
-            transform: scale(1.05) rotate(1deg);
-            box-shadow: 15px 15px 0 #7b3f00;
+            transform: scale(1.03) rotate(0.5deg);
+            box-shadow: 10px 10px 0 #7b3f00;
         }
 
         .contacto-card i {
-            font-size: 3rem;
+            font-size: clamp(2rem, 8vw, 3rem);
             color: #25d366;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         .contacto-card h3 {
-            font-size: 1.8rem;
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
             color: #a61c2e;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         .contacto-card p {
-            font-size: 1.3rem;
+            font-size: clamp(1rem, 4vw, 1.3rem);
             margin: 0.5rem 0;
+            word-break: break-word;
         }
 
         .contacto-card a {
@@ -374,75 +393,78 @@
             background: #25d366;
             color: white;
             text-decoration: none;
-            padding: 0.8rem 1.5rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 50px;
-            margin-top: 1rem;
+            margin-top: 0.8rem;
             font-weight: bold;
             transition: 0.2s;
-        }
-
-        .contacto-card a:hover {
-            background: #128C7E;
-            transform: scale(1.1);
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            width: 100%;
+            max-width: 200px;
         }
 
         .direccion-destacada {
             background: #a61c2e;
             color: white;
-            padding: 2rem;
-            border-radius: 40px;
+            padding: 1.5rem 1rem;
+            border-radius: 30px;
             text-align: center;
             border: 5px solid #f4d03f;
             grid-column: 1 / -1;
+            width: 100%;
         }
 
         .direccion-destacada i {
-            font-size: 3rem;
+            font-size: clamp(2rem, 8vw, 3rem);
             color: #f4d03f;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         .direccion-destacada h3 {
-            font-size: 2.2rem;
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
             font-family: 'Dancing Script', cursive;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         .direccion-destacada p {
-            font-size: 1.5rem;
+            font-size: clamp(1.1rem, 4.5vw, 1.5rem);
             font-weight: bold;
+            word-break: break-word;
         }
 
-        /* ===== GALERIA DE MOMENTOS ===== */
+        /* ===== GALERÍA ===== */
         .galeria {
-            padding: 3rem 5%;
+            padding: 2rem 3%;
             background: rgba(255, 228, 181, 0.6);
-            border-radius: 100px 100px 0 0;
-            border-top: 15px dotted #d43f31;
+            border-radius: 60px 60px 0 0;
+            border-top: 10px dotted #d43f31;
+            width: 100%;
         }
 
         .galeria h2 {
-            font-size: 3rem;
+            font-size: clamp(2rem, 7vw, 3rem);
             text-align: center;
             color: #a61c2e;
+            line-height: 1.2;
         }
 
         .grid-imagenes {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1.5rem;
-            margin-top: 2rem;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            width: 100%;
         }
 
         .card-img {
-            width: 250px;
-            height: 250px;
+            width: min(200px, 90%);
+            height: min(200px, 90%);
             overflow: hidden;
-            border-radius: 50px 20px 50px 20px;
-            border: 8px solid #f4d03f;
+            border-radius: 40px 15px 40px 15px;
+            border: 6px solid #f4d03f;
             transition: 0.5s;
-            box-shadow: 15px 15px 0 #ab4e1c;
+            box-shadow: 10px 10px 0 #ab4e1c;
         }
 
         .card-img img {
@@ -453,83 +475,168 @@
         }
 
         .card-img:hover {
-            transform: scale(1.1) rotate(2deg);
+            transform: scale(1.05) rotate(1deg);
             border-color: #a61c2e;
-        }
-        .card-img:hover img {
-            transform: scale(1.2);
         }
 
         /* ===== PEDIDOS ===== */
         .pedido {
             background: #f4d03f;
-            margin: 3rem 5%;
-            padding: 2rem;
-            border-radius: 100px;
+            margin: 1.5rem 3%;
+            padding: 1.5rem 1rem;
+            border-radius: 60px;
             text-align: center;
-            font-size: 2.2rem;
+            font-size: clamp(1.3rem, 5vw, 2.2rem);
             font-weight: bold;
-            border: 10px double #a61c2e;
+            border: 8px double #a61c2e;
             color: #2d1b0e;
             position: relative;
             z-index: 20;
             animation: vibrar 2s infinite;
+            width: 94%;
         }
 
         @keyframes vibrar {
             0% { transform: rotate(0deg); }
-            2% { transform: rotate(2deg); }
-            4% { transform: rotate(-2deg); }
+            2% { transform: rotate(1deg); }
+            4% { transform: rotate(-1deg); }
             6% { transform: rotate(0deg); }
             100% { transform: rotate(0deg); }
         }
 
         .pedido i {
             color: #d43f31;
-            font-size: 3rem;
+            font-size: clamp(1.8rem, 6vw, 3rem);
         }
 
+        .pedido-botones {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .pedido-botones a {
+            background: #075e54;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+            transition: 0.3s;
+            flex: 0 1 auto;
+        }
+
+        .pedido-botones a:hover {
+            transform: scale(1.1);
+            background: #128C7E;
+        }
+
+        .pedido-botones a:last-child {
+            background: #a61c2e;
+        }
+
+        .pedido-botones a:last-child:hover {
+            background: #7a1622;
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
         .whatsapp-flotante {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
+            bottom: 20px;
+            right: 20px;
             background: #25d366;
             color: white;
-            width: 80px;
-            height: 80px;
+            width: clamp(60px, 15vw, 80px);
+            height: clamp(60px, 15vw, 80px);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
-            box-shadow: 0 15px 25px #075e54;
+            font-size: clamp(2rem, 6vw, 3rem);
+            box-shadow: 0 10px 20px #075e54;
             transition: 0.2s;
             z-index: 100;
-            border: 5px solid #ffe484;
+            border: 4px solid #ffe484;
         }
 
         .whatsapp-flotante:hover {
-            transform: scale(1.2) rotate(15deg);
+            transform: scale(1.1) rotate(10deg);
         }
 
+        /* ===== FOOTER ===== */
         footer {
             background: #2d1b0e;
             color: #f9e0b0;
-            padding: 2rem;
+            padding: 1.5rem 1rem;
             text-align: center;
-            font-size: 1.3rem;
-            border-top: 10px solid #f4d03f;
+            font-size: clamp(0.9rem, 3.5vw, 1.3rem);
+            border-top: 8px solid #f4d03f;
+            width: 100%;
+            word-break: break-word;
         }
 
-        /* responsive */
-        @media (max-width: 700px) {
-            .logo { font-size: 2rem; }
-            .hero-texto h1 { font-size: 3rem; }
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== MEDIA QUERIES ESPECÍFICOS ===== */
+        @media (max-width: 480px) {
+            .header-carnaval {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .menu {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .menu a {
+                white-space: normal;
+                font-size: 0.9rem;
+                padding: 0.3rem 0.6rem;
+            }
+            
+            .hero-texto {
+                padding: 1rem;
+            }
+            
+            .contacto-card a {
+                max-width: 100%;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .hero-texto h1 {
+                font-size: 3rem;
+            }
+            
             .video-youtube {
                 height: 250px;
             }
-            .contactos h2 {
-                font-size: 2.5rem;
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero {
+                gap: 1.5rem;
+            }
+            
+            .video-youtube {
+                width: 450px;
+                height: 280px;
+            }
+        }
+
+        /* Ajustes para tablets en vertical */
+        @media (orientation: portrait) and (min-width: 768px) {
+            .hero-texto h1 {
+                font-size: 3.5rem;
+            }
+            
+            .video-youtube {
+                height: 300px;
             }
         }
     </style>
@@ -551,19 +658,19 @@
         </nav>
     </header>
 
-    <!-- Hero principal con imagen de rostro asado -->
+    <!-- Hero principal -->
     <section class="hero">
         <div class="hero-texto">
             <h1>Rostro Asado <br> de Doña Flora</h1>
             <p>✨ El sabor del carnaval orureño ✨ <br> ¡Directo a tu paladar!</p>
-            <button class="boton-fiesta" onclick="window.location.href='#contactos'"> 🎭 Contáctanos ahora 🎭 </button>
+            <button class="boton-fiesta" onclick="window.location.href='#contactos'"> 🎭 Contáctanos 🎭 </button>
         </div>
         <div class="hero-imagen">
-            <img src="img/img1.png" alt="Rostro asado jugoso" style="max-width: 100%;">
+            <img src="img/img1.png" alt="Rostro asado jugoso">
         </div>
     </section>
 
-    <!-- Descripción con más imágenes -->
+    <!-- Descripción -->
     <section class="descripcion" id="descripcion">
         <h2>🇧🇴 Tradición con sazón de carnaval 🇧🇴</h2>
         <div class="descripcion-contenido">
@@ -576,11 +683,10 @@
         </div>
     </section>
 
-    <!-- Bloque carnaval con VIDEO DE YOUTUBE EMBEBIDO -->
+    <!-- Videos -->
     <section class="video-carnaval">
         <h3><i class="fas fa-drum"></i> ¡Mira el video del Carnaval de Oruro! <i class="fas fa-drum"></i></h3>
         <div class="contenedor-video">
-            <!-- PRIMER VIDEO - REPRODUCIÉNDOSE AUTOMÁTICAMENTE -->
             <div class="video-youtube">
                 <iframe 
                     src="https://www.youtube.com/embed/bd1TDypS_2M?autoplay=1&mute=1&loop=1&playlist=bd1TDypS_2M&controls=1&modestbranding=1" 
@@ -590,7 +696,6 @@
                 </iframe>
             </div>
             
-            <!-- SEGUNDO VIDEO - CORREGIDO -->
             <div class="video-youtube">
                 <iframe 
                     src="https://www.youtube.com/embed/5Qa0Hxdufic?si=WlmoBv0QgWo-MVE5&controls=1&modestbranding=1" 
@@ -600,10 +705,10 @@
                 </iframe>
             </div>
         </div>
-        <p style="margin-top: 20px; font-size: 1.2rem;">🎵 ¡Así se baila en Oruro! Y así sabe nuestro rostro asado 🎵</p>
+        <p style="margin-top: 20px; font-size: clamp(1rem, 4vw, 1.2rem);">🎵 ¡Así se baila en Oruro! Y así sabe nuestro rostro asado 🎵</p>
     </section>
 
-    <!-- Galería de imágenes -->
+    <!-- Galería -->
     <section class="galeria" id="galeria">
         <h2>💃 Instantes del carnaval & nuestro plato 🕺</h2>
         <div class="grid-imagenes">
@@ -615,70 +720,63 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE CONTACTOS CON NÚMEROS CORREGIDOS -->
+    <!-- Contactos -->
     <section class="contactos" id="contactos">
-        <h2><i class="fas fa-phone-alt"></i> ¡Contáctanos para tus reservas! <i class="fas fa-phone-alt"></i></h2>
+        <h2><i class="fas fa-phone-alt"></i> ¡Contáctanos! <i class="fas fa-phone-alt"></i></h2>
         
         <div class="contactos-grid">
-            <!-- Tarjeta de contacto 1 - NÚMERO CORREGIDO -->
             <div class="contacto-card">
                 <i class="fab fa-whatsapp"></i>
-                <h3>Pedidos y Consultas</h3>
+                <h3>Pedidos</h3>
                 <p>📱 +591 75708635</p>
-                <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank">Enviar WhatsApp</a>
+                <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank">WhatsApp</a>
             </div>
 
-            <!-- Tarjeta de contacto 2 -->
             <div class="contacto-card">
                 <i class="fab fa-whatsapp"></i>
-                <h3>Reservaciones y Informaciones</h3>
+                <h3>Reservas</h3>
                 <p>📱 +591 76133152</p>
-                <a href="https://wa.me/59161834276?text=¡Quiero%20reservar%20mi%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">Enviar WhatsApp</a>
+                <a href="https://wa.me/59176133152?text=¡Quiero%20reservar%20mi%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">WhatsApp</a>
             </div>
 
-            <!-- Tarjeta de contacto 3 -->
             <div class="contacto-card">
                 <i class="fab fa-whatsapp"></i>
-                <h3>Pedidos y Informaciones</h3>
+                <h3>Informes</h3>
                 <p>📱 +591 73312841</p>
-                <a href="https://wa.me/59173312841?text=¡Quiero%20información%20sobre%20el%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">Enviar WhatsApp</a>
+                <a href="https://wa.me/59173312841?text=¡Quiero%20información%20sobre%20el%20Rostro%20Asado%20de%20Doña%20Flora!" target="_blank">WhatsApp</a>
             </div>
 
-            <!-- Dirección destacada -->
             <div class="direccion-destacada">
                 <i class="fas fa-map-pin"></i>
-                <h3>📍 Visítanos en nuestro local</h3>
+                <h3>📍 Visítanos</h3>
                 <p>Calle 6 de Octubre y Cochabamba - En plena esquina</p>
-                <p style="font-size: 1.2rem; margin-top: 1rem;">¡Te esperamos con el mejor sabor del carnaval!</p>
+                <p style="font-size: 1.1rem; margin-top: 1rem;">¡Te esperamos!</p>
             </div>
         </div>
     </section>
 
-    <!-- Llamado a la acción / pedidos con números actualizados -->
+    <!-- Pedido -->
     <section class="pedido" id="pedido">
-        <i class="fas fa-taco"></i> 🥳 ¡Pide tu Rostro Asado para la entrada de carnaval! 🥳 <i class="fas fa-beer"></i><br>
-        <span style="font-size: 1.8rem;">👇👇👇👇👇👇👇</span> <br>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
-            <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank" style="background:#075e54; color:white; padding:0.5rem 2rem; border-radius: 60px; text-decoration: none; display:inline-block;">📱 Pedir por WhatsApp</a>
-            <a href="#contactos" style="background:#a61c2e; color:white; padding:0.5rem 2rem; border-radius: 60px; text-decoration: none; display:inline-block;">📞 Ver todos los contactos</a>
+        <i class="fas fa-taco"></i> 🥳 ¡Pide para el carnaval! 🥳 <i class="fas fa-beer"></i><br>
+        <span style="font-size: 1.5rem;">👇👇👇</span> <br>
+        <div class="pedido-botones">
+            <a href="https://wa.me/59175708635?text=¡Quiero%20probar%20el%20Rostro%20Asado%20de%20Doña%20Flora%20para%20el%20carnaval!" target="_blank">📱 Pedir ya</a>
+            <a href="#contactos">📞 Todos los contactos</a>
         </div>
     </section>
 
-    <!-- Botón flotante de WhatsApp con número corregido -->
+    <!-- WhatsApp flotante -->
     <a href="https://wa.me/59175708635?text=¡Quiero%20mi%20Rostro%20Asado%20de%20Doña%20Flora!" class="whatsapp-flotante" target="_blank">
         <i class="fab fa-whatsapp"></i>
     </a>
 
     <footer>
-        <p>🇧🇴 Doña Flora · Tradición y Carnaval Oruro · Todos los derechos de saborear son tuyos © 2026 🇧🇴</p>
-        <p><i class="fas fa-map-pin"></i> Dirección: Calle 6 de Octubre y Cochabamba - En plena esquina, Oruro - Bolivia</p>
-        <p style="margin-top: 1rem;">
-            📞 Contactos: +591 75708635 | +591 76133152 | +591 73312841
-        </p>
+        <p>🇧🇴 Doña Flora · Tradición y Carnaval Oruro © 2026 🇧🇴</p>
+        <p><i class="fas fa-map-pin"></i> 6 de Octubre y Cochabamba - Esquina, Oruro</p>
+        <p>📞 +591 75708635 | +591 76133152 | +591 73312841</p>
     </footer>
 
     <script>
-        // Script para interacciones
         document.querySelectorAll('.video-youtube').forEach(el => {
             el.addEventListener('click', function() {
                 console.log('¡Que viva el carnaval de Oruro!');
